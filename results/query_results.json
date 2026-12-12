@@ -1,0 +1,57 @@
+{
+  "text:Akron:44312": [
+    "ellet",
+    "springfield"
+  ],
+  "text:Kent:44240": [
+    "brimfield",
+    "kent-city-hall",
+    "lions"
+  ],
+  "within:akron": [
+    "ellet"
+  ],
+  "within:kent": [
+    "kent-city-hall"
+  ],
+  "within:summit": [
+    "ellet",
+    "springfield"
+  ],
+  "within:portage": [
+    "brimfield",
+    "kent-city-hall",
+    "lions"
+  ],
+  "within:zcta-44312": [
+    "ellet",
+    "springfield"
+  ],
+  "within:zcta-44240": [
+    "brimfield",
+    "kent-city-hall",
+    "lions"
+  ],
+  "intersects:brimfield": [
+    "Portage County (county)",
+    "ZCTA5 44240 (zcta)"
+  ],
+  "intersects:ellet": [
+    "Summit County (county)",
+    "Akron city (municipality)",
+    "ZCTA5 44312 (zcta)"
+  ],
+  "intersects:kent-city-hall": [
+    "Portage County (county)",
+    "Kent city (municipality)",
+    "ZCTA5 44240 (zcta)"
+  ],
+  "intersects:lions": [
+    "Portage County (county)",
+    "ZCTA5 44240 (zcta)"
+  ],
+  "intersects:springfield": [
+    "Summit County (county)",
+    "ZCTA5 44312 (zcta)"
+  ]
+}

@@ -1,0 +1,9 @@
+Generated 2026-12-12 16:49 UTC
+
+Connection check
+----------------
+ping: ok
+MongoDB server version: 8.0.40
+Authenticated as: nobody (no authentication)
+Project database: ohio_geofence_demo
+Collections now: ['addresses', 'boundaries', 'classifications']

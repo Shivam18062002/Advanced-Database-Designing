@@ -1,0 +1,19 @@
+Generated 2026-12-12 16:49 UTC
+
+Query plans (explain, executionStats)
+-------------------------------------
+Text query mailingCity=Akron, zip=44312
+  plan: FETCH > IXSCAN[mailingCity_zip]
+  keys examined: 2, documents examined: 2, returned: 2
+$geoWithin Akron (2dsphere index available)
+  plan: FETCH > IXSCAN[location_2dsphere]
+  keys examined: 5, documents examined: 2, returned: 1
+$geoWithin Akron (forced collection scan)
+  plan: COLLSCAN
+  keys examined: 0, documents examined: 5, returned: 1
+$geoIntersects boundaries containing Springfield Twp Hall
+  plan: FETCH > IXSCAN[geometry_2dsphere]
+  keys examined: 10, documents examined: 3, returned: 2
+
+Note: a 2dsphere scan works on covering cells, so it may examine more keys or
+documents than it returns; the FETCH stage then applies the exact geometry test.

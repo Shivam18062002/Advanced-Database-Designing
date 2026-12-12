@@ -1,0 +1,68 @@
+Generated 2026-12-12 16:49 UTC
+
+A. Mailing address says Akron 44312 (text match)
+------------------------------------------------
+query: {"mailingCity": "Akron", "zip": "44312"}
+  Ellet Community Center       mailing: Akron 44312
+  Springfield Township Hall    mailing: Akron 44312
+  -> 2 result(s); expected ['ellet', 'springfield']: PASS
+
+A. Mailing address says Kent 44240 (text match)
+-----------------------------------------------
+query: {"mailingCity": "Kent", "zip": "44240"}
+  Brimfield Community Center   mailing: Kent 44240
+  Kent City Hall               mailing: Kent 44240
+  Lions Community Park         mailing: Kent 44240
+  -> 3 result(s); expected ['brimfield', 'kent-city-hall', 'lions']: PASS
+
+B. Inside Akron city limits ($geoWithin)
+----------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <Akron city Polygon from boundaries>}}}
+  Ellet Community Center       mailing: Akron 44312
+  -> 1 result(s); expected ['ellet']: PASS
+
+B. Inside Kent city limits ($geoWithin)
+---------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <Kent city MultiPolygon from boundaries>}}}
+  Kent City Hall               mailing: Kent 44240
+  -> 1 result(s); expected ['kent-city-hall']: PASS
+
+C. Inside Summit County ($geoWithin)
+------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <Summit County Polygon from boundaries>}}}
+  Ellet Community Center       mailing: Akron 44312
+  Springfield Township Hall    mailing: Akron 44312
+  -> 2 result(s); expected ['ellet', 'springfield']: PASS
+
+C. Inside Portage County ($geoWithin)
+-------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <Portage County Polygon from boundaries>}}}
+  Brimfield Community Center   mailing: Kent 44240
+  Kent City Hall               mailing: Kent 44240
+  Lions Community Park         mailing: Kent 44240
+  -> 3 result(s); expected ['brimfield', 'kent-city-hall', 'lions']: PASS
+
+D. Inside Census ZCTA 44312 ($geoWithin)
+----------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <ZCTA5 44312 Polygon from boundaries>}}}
+  Ellet Community Center       mailing: Akron 44312
+  Springfield Township Hall    mailing: Akron 44312
+  -> 2 result(s); expected ['ellet', 'springfield']: PASS
+
+D. Inside Census ZCTA 44240 ($geoWithin)
+----------------------------------------
+query: {"location": {"$geoWithin": {"$geometry": <ZCTA5 44240 Polygon from boundaries>}}}
+  Brimfield Community Center   mailing: Kent 44240
+  Kent City Hall               mailing: Kent 44240
+  Lions Community Park         mailing: Kent 44240
+  -> 3 result(s); expected ['brimfield', 'kent-city-hall', 'lions']: PASS
+
+E. Reverse lookup: which stored boundaries contain each point ($geoIntersects)
+------------------------------------------------------------------------------
+  Brimfield Community Center   Portage County (county), ZCTA5 44240 (zcta)
+  Ellet Community Center       Summit County (county), Akron city (municipality), ZCTA5 44312 (zcta)
+  Kent City Hall               Portage County (county), Kent city (municipality), ZCTA5 44240 (zcta)
+  Lions Community Park         Portage County (county), ZCTA5 44240 (zcta)
+  Springfield Township Hall    Summit County (county), ZCTA5 44312 (zcta)
+
+All query results match Chapter 18a.

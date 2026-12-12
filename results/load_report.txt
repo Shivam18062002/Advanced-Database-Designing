@@ -1,0 +1,26 @@
+Generated 2026-12-12 16:49 UTC
+
+Loading into ohio_geofence_demo
+-------------------------------
+addresses: 0 inserted, 0 replaced, 5 already present
+boundaries: 0 inserted, 0 replaced, 6 already present
+
+Verification
+------------
+addresses: 5 documents (expected 5)
+boundaries: 6 documents (expected 6)
+addresses indexes: {'_id_': {'_id': 1}, 'location_2dsphere': {'location': '2dsphere'}, 'mailingCity_zip': {'mailingCity': 1, 'zip': 1}}
+boundaries indexes: {'_id_': {'_id': 1}, 'geometry_2dsphere': {'geometry': '2dsphere'}, 'kind': {'kind': 1}}
+  akron       Polygon      stored geometry identical to file: True
+  kent        MultiPolygon stored geometry identical to file: True
+  summit      Polygon      stored geometry identical to file: True
+  portage     Polygon      stored geometry identical to file: True
+  zcta-44312  Polygon      stored geometry identical to file: True
+  zcta-44240  Polygon      stored geometry identical to file: True
+  ellet           address document identical to file: True
+  springfield     address document identical to file: True
+  kent-city-hall  address document identical to file: True
+  brimfield       address document identical to file: True
+  lions           address document identical to file: True
+
+Load verified.

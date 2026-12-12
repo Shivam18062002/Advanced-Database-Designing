@@ -1,0 +1,6 @@
+id,name,mailing_city,zip,municipality,county,zcta,inside_mailing_city,zip_matches_zcta,reported_jurisdiction
+brimfield,Brimfield Community Center,Kent,44240,Outside Kent (no supplied city polygon),Portage,44240,False,True,Brimfield Township
+ellet,Ellet Community Center,Akron,44312,Akron,Summit,44312,True,True,Akron
+kent-city-hall,Kent City Hall,Kent,44240,Kent,Portage,44240,True,True,Kent
+lions,Lions Community Park,Kent,44240,Outside Kent (no supplied city polygon),Portage,44240,False,True,Brimfield Township
+springfield,Springfield Township Hall,Akron,44312,Outside Akron (no supplied city polygon),Summit,44312,False,True,Springfield Township
