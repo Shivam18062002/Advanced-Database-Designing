@@ -1,0 +1,118 @@
+{
+  // Run these from the menu: Terminal > Run Task...
+  // Windows uses .venv\Scripts\python.exe; Codespaces/Linux/macOS use .venv/bin/python.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Set up Python environment",
+      "detail": "Creates .venv and installs pymongo, shapely, matplotlib (run once)",
+      "type": "shell",
+      "windows": {
+        "command": "if (Get-Command py -ErrorAction SilentlyContinue) { py -3 -m venv .venv } else { python -m venv .venv }; .venv\\Scripts\\python.exe -m pip install --upgrade pip; .venv\\Scripts\\python.exe -m pip install -r requirements.txt"
+      },
+      "command": "python3 -m venv .venv && .venv/bin/python -m pip install --upgrade pip && .venv/bin/python -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Check the data (no database needed)",
+      "detail": "verify.py, validate_data.py, unit tests and the map figure",
+      "dependsOrder": "sequence",
+      "dependsOn": ["2a. Professor's verify.py", "2b. Validate data", "2c. Unit tests", "2d. Draw map"],
+      "problemMatcher": []
+    },
+    {
+      "label": "2a. Professor's verify.py",
+      "type": "shell",
+      "options": { "cwd": "${workspaceFolder}/professor_package" },
+      "windows": { "command": "..\\.venv\\Scripts\\python.exe verify.py" },
+      "command": "../.venv/bin/python verify.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "2b. Validate data",
+      "type": "shell",
+      "windows": { "command": ".venv\\Scripts\\python.exe src\\validate_data.py" },
+      "command": ".venv/bin/python src/validate_data.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "2c. Unit tests",
+      "type": "shell",
+      "windows": { "command": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v" },
+      "command": ".venv/bin/python -m unittest discover -s tests -v",
+      "problemMatcher": []
+    },
+    {
+      "label": "2d. Draw map",
+      "type": "shell",
+      "windows": { "command": ".venv\\Scripts\\python.exe src\\make_map.py" },
+      "command": ".venv/bin/python src/make_map.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Run the full project (MongoDB)",
+      "detail": "Asks for the server, then loads data, runs every query, classifies and explains",
+      "type": "shell",
+      "options": {
+        "env": {
+          "MONGO_HOST": "127.0.0.1",
+          "MONGO_PORT": "${input:mongoPort}",
+          "MONGO_USER": "${input:mongoUser}",
+          "MONGO_PASSWORD": "${input:mongoPassword}"
+        }
+      },
+      "windows": { "command": ".venv\\Scripts\\python.exe src\\run_all.py" },
+      "command": ".venv/bin/python src/run_all.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Rebuild the database from scratch",
+      "detail": "Drops only this project's collections, then reloads them",
+      "type": "shell",
+      "options": {
+        "env": {
+          "MONGO_HOST": "127.0.0.1",
+          "MONGO_PORT": "${input:mongoPort}",
+          "MONGO_USER": "${input:mongoUser}",
+          "MONGO_PASSWORD": "${input:mongoPassword}"
+        }
+      },
+      "windows": { "command": ".venv\\Scripts\\python.exe src\\load_data.py --reset" },
+      "command": ".venv/bin/python src/load_data.py --reset",
+      "problemMatcher": []
+    },
+    {
+      "label": "5. Create the geofenceApp login (servers with authentication)",
+      "detail": "Uses siteAdmin once to create a user limited to ohio_geofence_demo",
+      "type": "shell",
+      "options": { "env": { "MONGO_HOST": "127.0.0.1", "MONGO_PORT": "${input:mongoPort}" } },
+      "windows": { "command": ".venv\\Scripts\\python.exe src\\create_app_user.py" },
+      "command": ".venv/bin/python src/create_app_user.py",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "mongoPort",
+      "type": "pickString",
+      "description": "Which MongoDB server?",
+      "options": [
+        { "label": "27017 - MongoDB installed on this Windows computer", "value": "27017" },
+        { "label": "27117 - Chapter 16 server in the course Codespace", "value": "27117" }
+      ],
+      "default": "27017"
+    },
+    {
+      "id": "mongoUser",
+      "type": "promptString",
+      "description": "MongoDB username (press Enter with it empty if your server has no login)",
+      "default": ""
+    },
+    {
+      "id": "mongoPassword",
+      "type": "promptString",
+      "description": "MongoDB password (hidden; press Enter with it empty if there is no login)",
+      "password": true
+    }
+  ]
+}
