@@ -1,0 +1,3 @@
+pymongo>=4.6
+shapely>=2.0
+matplotlib>=3.8
