@@ -1,9 +1,0 @@
-{
-  "python.terminal.activateEnvironment": true,
-  "python.analysis.extraPaths": ["./src"],
-  "python.testing.unittestEnabled": true,
-  "python.testing.pytestEnabled": false,
-  "python.testing.unittestArgs": ["-v", "-s", "./tests", "-p", "test_*.py"],
-  "files.exclude": { "**/__pycache__": true },
-  "remote.autoForwardPorts": false
-}
