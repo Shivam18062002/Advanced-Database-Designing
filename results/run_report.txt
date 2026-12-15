@@ -1,0 +1,215 @@
+Generated 2026-12-15 03:04 UTC
+
+Step 1. Read the boundary files and the synthetic locations
+-----------------------------------------------------------
+Read 6 boundary files from C:\Users\Shivam\Downloads\geofence-project\data; all match the original Chapter 18a files (SHA-256): akron.geojson, kent.geojson, portage.geojson, summit.geojson, zcta-44240.geojson, zcta-44312.geojson
+10 synthetic locations (saved to results/locations_synthetic.json) and 6 boundaries ({'municipality': 2, 'county': 2, 'zcta': 2})
+
+Step 2. Validate the supplied data
+----------------------------------
+Synthetic locations: 10 records
+  OK  loc-01          lon=-81.438524 lat=41.057033 in NE Ohio=True
+  OK  loc-02          lon=-81.434211 lat=41.057832 in NE Ohio=True
+  OK  loc-03          lon=-81.429185 lat=41.053867 in NE Ohio=True
+  OK  loc-04          lon=-81.403505 lat=41.034439 in NE Ohio=True
+  OK  loc-05          lon=-81.419567 lat=41.009441 in NE Ohio=True
+  OK  loc-06          lon=-81.369937 lat=41.147035 in NE Ohio=True
+  OK  loc-07          lon=-81.362460 lat=41.132963 in NE Ohio=True
+  OK  loc-08          lon=-81.358194 lat=41.161563 in NE Ohio=True
+  OK  loc-09          lon=-81.360656 lat=41.109710 in NE Ohio=True
+  OK  loc-10          lon=-81.304610 lat=41.145729 in NE Ohio=True
+  OK  akron.geojson        Polygon      parts=1 holes=13 vertices=3775 closed=True
+  OK  kent.geojson         MultiPolygon parts=2 holes=0 vertices=694 closed=True
+  OK  summit.geojson       Polygon      parts=1 holes=0 vertices=1475 closed=True
+  OK  portage.geojson      Polygon      parts=1 holes=0 vertices=1413 closed=True
+  OK  zcta-44312.geojson   Polygon      parts=1 holes=1 vertices=979 closed=True
+  OK  zcta-44240.geojson   Polygon      parts=1 holes=2 vertices=1747 closed=True
+
+Independent containment check (Shapely, not MongoDB)
+----------------------------------------------------
+  akron       Shapely says: Valid Geometry
+  kent        Shapely says: Nested shells[-81.3309410003793 41.1446969997841]
+  summit      Shapely says: Valid Geometry
+  portage     Shapely says: Valid Geometry
+  zcta-44312  Shapely says: Valid Geometry
+  zcta-44240  Shapely says: Valid Geometry
+  PASS akron       ['loc-01', 'loc-02', 'loc-03']
+  PASS kent        ['loc-06', 'loc-07', 'loc-08']
+  PASS summit      ['loc-01', 'loc-02', 'loc-03', 'loc-04', 'loc-05']
+  PASS portage     ['loc-06', 'loc-07', 'loc-08', 'loc-09', 'loc-10']
+  PASS zcta-44312  ['loc-01', 'loc-02', 'loc-03', 'loc-04', 'loc-05']
+  PASS zcta-44240  ['loc-06', 'loc-07', 'loc-08', 'loc-09', 'loc-10']
+
+Distance from each point to the nearest boundary edge (meters, + inside / - outside)
+------------------------------------------------------------------------------------
+  location            akron      kent    summit   portage
+  loc-01                587     -8699      3812     -3812
+  loc-02                306     -8405      3451     -3451
+  loc-03                427     -8519      3027     -3027
+  loc-04              -1888     -9608       861      -861
+  loc-05              -3452    -12658      2349     -2204
+  loc-06              -8522      1397     -1884      1884
+  loc-07              -7740       708     -2507      2507
+  loc-08             -10409       955     -2862      2862
+  loc-09              -6539      -892     -2664      2664
+  loc-10             -12605      -480     -7352      7352
+
+Step 3. Connect to MongoDB
+--------------------------
+Connected. MongoDB server version: 8.0.40
+Authenticated as: nobody (no authentication)
+Project database: geofence_demo
+
+Step 4. Load documents and create indexes
+-----------------------------------------
+locations: 10 inserted, 0 replaced, 0 already present
+boundaries: 6 inserted, 0 replaced, 0 already present
+locations: 10 documents (expected 10); indexes: {'_id_': {'_id': 1}, 'location_2dsphere': {'location': '2dsphere'}, 'mailingCity_zip': {'mailingCity': 1, 'zip': 1}}
+  loc-01          stored document identical to file: True
+  loc-02          stored document identical to file: True
+  loc-03          stored document identical to file: True
+  loc-04          stored document identical to file: True
+  loc-05          stored document identical to file: True
+  loc-06          stored document identical to file: True
+  loc-07          stored document identical to file: True
+  loc-08          stored document identical to file: True
+  loc-09          stored document identical to file: True
+  loc-10          stored document identical to file: True
+boundaries: 6 documents (expected 6); indexes: {'_id_': {'_id': 1}, 'geometry_2dsphere': {'geometry': '2dsphere'}, 'kind': {'kind': 1}}
+  akron           stored document identical to file: True
+  kent            stored document identical to file: True
+  summit          stored document identical to file: True
+  portage         stored document identical to file: True
+  zcta-44312      stored document identical to file: True
+  zcta-44240      stored document identical to file: True
+Load verified.
+
+Step 5. Text queries vs. spatial queries
+----------------------------------------
+
+A. Mailing address says Akron 44312 (text match)
+  query: {"mailingCity": "Akron", "zip": "44312"}
+    loc-01  Location 01  mailing: Akron 44312
+    loc-02  Location 02  mailing: Akron 44312
+    loc-03  Location 03  mailing: Akron 44312
+    loc-04  Location 04  mailing: Akron 44312
+    loc-05  Location 05  mailing: Akron 44312
+  -> 5 result(s); expected ['loc-01', 'loc-02', 'loc-03', 'loc-04', 'loc-05']: PASS
+
+A. Mailing address says Kent 44240 (text match)
+  query: {"mailingCity": "Kent", "zip": "44240"}
+    loc-06  Location 06  mailing: Kent 44240
+    loc-07  Location 07  mailing: Kent 44240
+    loc-08  Location 08  mailing: Kent 44240
+    loc-09  Location 09  mailing: Kent 44240
+    loc-10  Location 10  mailing: Kent 44240
+  -> 5 result(s); expected ['loc-06', 'loc-07', 'loc-08', 'loc-09', 'loc-10']: PASS
+
+B. Inside Akron city limits ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <Akron city Polygon>}}}
+    loc-01  Location 01  mailing: Akron 44312
+    loc-02  Location 02  mailing: Akron 44312
+    loc-03  Location 03  mailing: Akron 44312
+  -> 3 result(s); expected ['loc-01', 'loc-02', 'loc-03']: PASS
+
+B. Inside Kent city limits ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <Kent city MultiPolygon>}}}
+    loc-06  Location 06  mailing: Kent 44240
+    loc-07  Location 07  mailing: Kent 44240
+    loc-08  Location 08  mailing: Kent 44240
+  -> 3 result(s); expected ['loc-06', 'loc-07', 'loc-08']: PASS
+
+C. Inside Summit County ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <Summit County Polygon>}}}
+    loc-01  Location 01  mailing: Akron 44312
+    loc-02  Location 02  mailing: Akron 44312
+    loc-03  Location 03  mailing: Akron 44312
+    loc-04  Location 04  mailing: Akron 44312
+    loc-05  Location 05  mailing: Akron 44312
+  -> 5 result(s); expected ['loc-01', 'loc-02', 'loc-03', 'loc-04', 'loc-05']: PASS
+
+C. Inside Portage County ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <Portage County Polygon>}}}
+    loc-06  Location 06  mailing: Kent 44240
+    loc-07  Location 07  mailing: Kent 44240
+    loc-08  Location 08  mailing: Kent 44240
+    loc-09  Location 09  mailing: Kent 44240
+    loc-10  Location 10  mailing: Kent 44240
+  -> 5 result(s); expected ['loc-06', 'loc-07', 'loc-08', 'loc-09', 'loc-10']: PASS
+
+D. Inside Census ZCTA 44312 ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <ZCTA5 44312 Polygon>}}}
+    loc-01  Location 01  mailing: Akron 44312
+    loc-02  Location 02  mailing: Akron 44312
+    loc-03  Location 03  mailing: Akron 44312
+    loc-04  Location 04  mailing: Akron 44312
+    loc-05  Location 05  mailing: Akron 44312
+  -> 5 result(s); expected ['loc-01', 'loc-02', 'loc-03', 'loc-04', 'loc-05']: PASS
+
+D. Inside Census ZCTA 44240 ($geoWithin)
+  query: {"location": {"$geoWithin": {"$geometry": <ZCTA5 44240 Polygon>}}}
+    loc-06  Location 06  mailing: Kent 44240
+    loc-07  Location 07  mailing: Kent 44240
+    loc-08  Location 08  mailing: Kent 44240
+    loc-09  Location 09  mailing: Kent 44240
+    loc-10  Location 10  mailing: Kent 44240
+  -> 5 result(s); expected ['loc-06', 'loc-07', 'loc-08', 'loc-09', 'loc-10']: PASS
+
+E. Reverse lookup: which stored boundaries contain each point ($geoIntersects)
+    loc-01  Summit County (county), Akron city (municipality), ZCTA5 44312 (zcta)
+    loc-02  Summit County (county), Akron city (municipality), ZCTA5 44312 (zcta)
+    loc-03  Summit County (county), Akron city (municipality), ZCTA5 44312 (zcta)
+    loc-04  Summit County (county), ZCTA5 44312 (zcta)
+    loc-05  Summit County (county), ZCTA5 44312 (zcta)
+    loc-06  Portage County (county), Kent city (municipality), ZCTA5 44240 (zcta)
+    loc-07  Portage County (county), Kent city (municipality), ZCTA5 44240 (zcta)
+    loc-08  Portage County (county), Kent city (municipality), ZCTA5 44240 (zcta)
+    loc-09  Portage County (county), ZCTA5 44240 (zcta)
+    loc-10  Portage County (county), ZCTA5 44240 (zcta)
+
+All query results match the expected results.
+
+Step 6. Classify each location: mailing address vs. geography
+-------------------------------------------------------------
+Location     Mailing      Municipality    County   ZCTA   In city?
+------------------------------------------------------------------
+Location 01  Akron 44312  Akron           Summit   44312  yes
+Location 02  Akron 44312  Akron           Summit   44312  yes
+Location 03  Akron 44312  Akron           Summit   44312  yes
+Location 04  Akron 44312  Outside Akron   Summit   44312  NO
+Location 05  Akron 44312  Outside Akron   Summit   44312  NO
+Location 06  Kent 44240   Kent            Portage  44240  yes
+Location 07  Kent 44240   Kent            Portage  44240  yes
+Location 08  Kent 44240   Kent            Portage  44240  yes
+Location 09  Kent 44240   Outside Kent    Portage  44240  NO
+Location 10  Kent 44240   Outside Kent    Portage  44240  NO
+
+Aggregation: by mailing city
+  Akron: 5 locations, 3 inside the city, outside: ['Location 04', 'Location 05']
+  Kent: 5 locations, 3 inside the city, outside: ['Location 09', 'Location 10']
+Aggregation: by county (spatial)
+  Portage: 5 locations, mailing cities ['Kent'], postal ZIP agrees with ZCTA for 5
+  Summit: 5 locations, mailing cities ['Akron'], postal ZIP agrees with ZCTA for 5
+
+Step 7. Query plans (explain, executionStats)
+---------------------------------------------
+Text query mailingCity=Akron, zip=44312
+  plan: FETCH > IXSCAN[mailingCity_zip]
+  keys examined: 5, documents examined: 5, returned: 5
+$geoWithin Akron (2dsphere index available)
+  plan: FETCH > IXSCAN[location_2dsphere]
+  keys examined: 8, documents examined: 3, returned: 3
+$geoWithin Akron (forced collection scan)
+  plan: COLLSCAN
+  keys examined: 0, documents examined: 10, returned: 3
+$geoIntersects boundaries containing loc-04
+  plan: FETCH > IXSCAN[geometry_2dsphere]
+  keys examined: 11, documents examined: 3, returned: 2
+
+Step 8. Map
+-----------
+Saved results\figure_boundaries_map.png
+
+Finished
+--------
+All steps completed and every query matched the expected results.

@@ -1,0 +1,152 @@
+[
+  {
+    "_id": "loc-01",
+    "name": "Location 01",
+    "mailingCity": "Akron",
+    "state": "OH",
+    "zip": "44312",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.438524,
+        41.057033
+      ]
+    }
+  },
+  {
+    "_id": "loc-02",
+    "name": "Location 02",
+    "mailingCity": "Akron",
+    "state": "OH",
+    "zip": "44312",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.434211,
+        41.057832
+      ]
+    }
+  },
+  {
+    "_id": "loc-03",
+    "name": "Location 03",
+    "mailingCity": "Akron",
+    "state": "OH",
+    "zip": "44312",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.429185,
+        41.053867
+      ]
+    }
+  },
+  {
+    "_id": "loc-04",
+    "name": "Location 04",
+    "mailingCity": "Akron",
+    "state": "OH",
+    "zip": "44312",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.403505,
+        41.034439
+      ]
+    }
+  },
+  {
+    "_id": "loc-05",
+    "name": "Location 05",
+    "mailingCity": "Akron",
+    "state": "OH",
+    "zip": "44312",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.419567,
+        41.009441
+      ]
+    }
+  },
+  {
+    "_id": "loc-06",
+    "name": "Location 06",
+    "mailingCity": "Kent",
+    "state": "OH",
+    "zip": "44240",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.369937,
+        41.147035
+      ]
+    }
+  },
+  {
+    "_id": "loc-07",
+    "name": "Location 07",
+    "mailingCity": "Kent",
+    "state": "OH",
+    "zip": "44240",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.36246,
+        41.132963
+      ]
+    }
+  },
+  {
+    "_id": "loc-08",
+    "name": "Location 08",
+    "mailingCity": "Kent",
+    "state": "OH",
+    "zip": "44240",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.358194,
+        41.161563
+      ]
+    }
+  },
+  {
+    "_id": "loc-09",
+    "name": "Location 09",
+    "mailingCity": "Kent",
+    "state": "OH",
+    "zip": "44240",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.360656,
+        41.10971
+      ]
+    }
+  },
+  {
+    "_id": "loc-10",
+    "name": "Location 10",
+    "mailingCity": "Kent",
+    "state": "OH",
+    "zip": "44240",
+    "synthetic": true,
+    "location": {
+      "type": "Point",
+      "coordinates": [
+        -81.30461,
+        41.145729
+      ]
+    }
+  }
+]
